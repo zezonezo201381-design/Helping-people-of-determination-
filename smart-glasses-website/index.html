@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>النظارة الذكية - تقنية تخدم الجميع</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">👓</span>
+        <span>النظارة الذكية</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">الرئيسية</a></li>
+        <li><a href="#products">المنتجات</a></li>
+        <li><a href="#how-it-works">كيف تعمل</a></li>
+        <li><a href="#tools-3d">المجسمات ثلاثية الأبعاد</a></li>
+        <li><a href="#components">المكونات البرمجية</a></li>
+        <li><a href="#kids-games">ألعاب الأطفال</a></li>
+        <li><a href="#sign-language">لغة الإشارة</a></li>
+        <li><a href="#stats">إحصائيات</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <canvas id="three-canvas"></canvas>
+    <div class="hero-content animate-in">
+      <h1>النظارة الذكية</h1>
+      <p>تقنية متطورة تفتح آفاقاً جديدة لذوي الاحتياجات الخاصة</p>
+      <a href="#products" class="btn-primary">اكتشف المنتجات</a>
+    </div>
+    <div class="hero-fallback" id="heroFallback" style="display:none;">
+      <div class="fallback-glasses">👓</div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products" id="products">
+    <div class="container">
+      <h2 class="section-title scroll-reveal">أدواتنا الذكية</h2>
+      <p class="section-subtitle scroll-reveal">تقنيات مبتكرة لتمكين ذوي الاحتياجات الخاصة</p>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <h2 class="section-title scroll-reveal">كيف تعمل النظارة الذكية؟</h2>
+      <div class="steps-grid">
+        <div class="step scroll-reveal">
+          <div class="step-number">١</div>
+          <div class="step-icon">📷</div>
+          <h3>التقاط الصورة</h3>
+          <p>كاميرا مدمجة تلتقط المشهد المحيط بدقة عالية في الوقت الفعلي</p>
+        </div>
+        <div class="step scroll-reveal">
+          <div class="step-number">٢</div>
+          <div class="step-icon">🧠</div>
+          <h3>المعالجة الذكية</h3>
+          <p>الذكاء الاصطناعي يحلل الصورة ويتعرف على النصوص والأشخاص والعوائق</p>
+        </div>
+        <div class="step scroll-reveal">
+          <div class="step-number">٣</div>
+          <div class="step-icon">🔊</div>
+          <h3>التغذية الراجعة</h3>
+          <p>إرسال معلومات صوتية أو اهتزازية فورية للمستخدم</p>
+        </div>
+        <div class="step scroll-reveal">
+          <div class="step-number">٤</div>
+          <div class="step-icon">✅</div>
+          <h3>التفاعل المستقل</h3>
+          <p>يتمكن المستخدم من التنقل والتفاعل مع البيئة باستقلالية تامة</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D Tools Explorer Section -->
+  <section class="tools-3d" id="tools-3d">
+    <div class="container">
+      <h2 class="section-title scroll-reveal">مجسمات الأدوات الذكية</h2>
+      <p class="section-subtitle scroll-reveal">استكشف كل أداة بشكل ثلاثي الأبعاد تفاعلي — اضغط على أي أداة لعرض تفاصيلها</p>
+
+      <!-- Tool Selector -->
+      <div class="tool-selector scroll-reveal" id="toolSelector"></div>
+
+      <!-- 3D Viewer -->
+      <div class="tool-viewer scroll-reveal">
+        <canvas id="tool-canvas"></canvas>
+        <div class="tool-controls">
+          <button class="tool-ctrl-btn" id="rotateLeft" title="دوران يسار">◀</button>
+          <button class="tool-ctrl-btn" id="resetView" title="إعادة ضبط">⟳</button>
+          <button class="tool-ctrl-btn" id="rotateRight" title="دوران يمين">▶</button>
+        </div>
+      </div>
+
+      <!-- Tool Info Panel -->
+      <div class="tool-info-panel" id="toolInfoPanel"></div>
+    </div>
+  </section>
+
+  <!-- Software Components Section -->
+  <section class="components-section" id="components">
+    <div class="container">
+      <h2 class="section-title scroll-reveal">المكونات البرمجية</h2>
+      <p class="section-subtitle scroll-reveal">البنية التقنية الكاملة للأدوات الذكية — من الكود للواقع</p>
+      <div class="comp-tabs scroll-reveal" id="compTabs">
+        <button class="comp-tab active" data-tool="glasses">👓 النظارة</button>
+        <button class="comp-tab" data-tool="hearing">🎧 السماعة</button>
+        <button class="comp-tab" data-tool="wheelchair">♿ الكرسي</button>
+        <button class="comp-tab" data-tool="glove">🧤 القفاز</button>
+        <button class="comp-tab" data-tool="cane">🦯 العصا</button>
+      </div>
+      <div class="comp-panel" id="compPanel"></div>
+    </div>
+  </section>
+
+  <!-- Kids Learning Games Section -->
+  <section class="kids-games" id="kids-games">
+    <div class="container">
+      <h2 class="section-title scroll-reveal">🎮 ألعاب تعليمية للأطفال</h2>
+      <p class="section-subtitle scroll-reveal">تعلّم كيف تكون صديقاً رائعاً لذوي الاحتياجات الخاصة!</p>
+      <div class="games-grid scroll-reveal" id="gamesGrid">
+
+        <!-- Game 1: Empathy Quiz -->
+        <div class="game-card" id="game-quiz">
+          <div class="game-badge">🧠 اختبار</div>
+          <div class="game-icon">❓</div>
+          <h3>اختبار التعاطف</h3>
+          <p>اختبر معلوماتك عن كيفية مساعدة أصدقائك ذوي الاحتياجات الخاصة</p>
+          <button class="game-start-btn" onclick="startQuiz()">ابدأ الاختبار</button>
+        </div>
+
+        <!-- Game 2: Sign Language Match -->
+        <div class="game-card" id="game-match">
+          <div class="game-badge">🤟 مطابقة</div>
+          <div class="game-icon">🃏</div>
+          <h3>طابق الإشارة</h3>
+          <p>طابق الكلمة مع إشارتها الصحيحة في لغة الإشارة العربية</p>
+          <button class="game-start-btn" onclick="startMatchGame()">العب الآن</button>
+        </div>
+
+        <!-- Game 3: Scenario Helper -->
+        <div class="game-card" id="game-scenario">
+          <div class="game-badge">🌟 سيناريو</div>
+          <div class="game-icon">🤝</div>
+          <h3>كيف تساعد؟</h3>
+          <p>اختر الطريقة الصحيحة للمساعدة في مواقف حياتية مختلفة</p>
+          <button class="game-start-btn" onclick="startScenario()">جرّب الآن</button>
+        </div>
+
+      </div>
+
+      <!-- Game Area -->
+      <div class="game-area" id="gameArea" style="display:none;">
+        <button class="game-close-btn" id="gameCloseBtn">✕ إغلاق اللعبة</button>
+        <div id="gameContent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sign Language Library Section -->
+  <section class="sign-language" id="sign-language">
+    <div class="container">
+      <h2 class="section-title scroll-reveal">مكتبة لغة الإشارة العربية</h2>
+      <p class="section-subtitle scroll-reveal">تعلم لغة الإشارة العربية - الحروف والكلمات الشائعة</p>
+
+      <!-- Tabs -->
+      <div class="sl-tabs scroll-reveal">
+        <button class="sl-tab active" data-tab="letters">الحروف الأبجدية</button>
+        <button class="sl-tab" data-tab="words">كلمات شائعة</button>
+        <button class="sl-tab" data-tab="phrases">جمل مفيدة</button>
+      </div>
+
+      <!-- Search -->
+      <div class="sl-search scroll-reveal">
+        <input type="text" id="slSearch" placeholder="ابحث عن حرف أو كلمة..." />
+      </div>
+
+      <!-- Letters Tab -->
+      <div class="sl-content active" id="tab-letters">
+        <div class="sl-grid" id="lettersGrid"></div>
+      </div>
+
+      <!-- Words Tab -->
+      <div class="sl-content" id="tab-words">
+        <div class="sl-grid" id="wordsGrid"></div>
+      </div>
+
+      <!-- Phrases Tab -->
+      <div class="sl-content" id="tab-phrases">
+        <div class="sl-grid" id="phrasesGrid"></div>
+      </div>
+
+      <!-- Sign Detail Modal -->
+      <div class="sl-modal-overlay" id="slModalOverlay">
+        <div class="sl-modal">
+          <button class="modal-close" id="slModalClose">✕</button>
+          <div id="slModalContent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Section -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <h2 class="section-title scroll-reveal">تأثيرنا بالأرقام</h2>
+      <div class="stats-grid">
+        <div class="stat-card scroll-reveal">
+          <div class="stat-number" data-target="500">0</div>
+          <div class="stat-suffix">+</div>
+          <div class="stat-label">مستخدم مستفيد</div>
+        </div>
+        <div class="stat-card scroll-reveal">
+          <div class="stat-number" data-target="95">0</div>
+          <div class="stat-suffix">%</div>
+          <div class="stat-label">نسبة الرضا</div>
+        </div>
+        <div class="stat-card scroll-reveal">
+          <div class="stat-number" data-target="5">0</div>
+          <div class="stat-suffix">+</div>
+          <div class="stat-label">أدوات ذكية</div>
+        </div>
+        <div class="stat-card scroll-reveal">
+          <div class="stat-number" data-target="3">0</div>
+          <div class="stat-suffix"></div>
+          <div class="stat-label">فئات إعاقة مدعومة</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title scroll-reveal">تواصل معنا</h2>
+      <p class="scroll-reveal">نحن هنا لمساعدتك في اختيار الأداة المناسبة لاحتياجاتك</p>
+      <div class="contact-info scroll-reveal">
+        <div class="contact-item">📧 info@smartglasses.com</div>
+        <div class="contact-item">📞 +20 100 000 0000</div>
+        <div class="contact-item">📍 القاهرة، مصر</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose" aria-label="إغلاق">✕</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">↑</button>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 النظارة الذكية - تقنية تخدم الجميع</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/sign-language.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/tools-3d.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/kids-games.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
